@@ -1,4 +1,22 @@
 import React, { useState, useEffect, useRef } from "react";
+import heroImg from "./assets/hero.jpg";
+import post1 from "./assets/instagram/post1.jpg";
+import post2 from "./assets/instagram/post2.jpg";
+import post3 from "./assets/instagram/post3.jpg";
+import post4 from "./assets/instagram/post4.jpg";
+import post5 from "./assets/instagram/post5.jpg";
+
+// New workshop images
+import img1 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.16 (1).jpeg";
+import img2 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.16 (2).jpeg";
+import img3 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.16.jpeg";
+import img4 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.57 (1).jpeg";
+import img5 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.57.jpeg";
+import img6 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.58.jpeg";
+import img7 from "./assets/images/WhatsApp Image 2026-04-25 at 20.57.59 (1).jpeg";
+import img8 from "./assets/images/WhatsApp Image 2026-04-25 at 20.58.00.jpeg";
+import img9 from "./assets/images/WhatsApp Image 2026-04-25 at 20.58.01 (1).jpeg";
+import img10 from "./assets/images/WhatsApp Image 2026-04-25 at 20.58.01.jpeg";
 
 // ============================================================================
 // WOODWORK WORKSHOP — SHOWCASE SITE
@@ -656,8 +674,11 @@ function Hero() {
             transitionDelay: "0.3s",
           }}
         >
-          <div style={{ position: "absolute", inset: 0, boxShadow: `0 30px 80px ${PALETTE.shadow}`, overflow: "hidden" }}>
-            <HeroArt />
+          <div style={{ position: "absolute", inset: 0, boxShadow: `0 30px 80px ${PALETTE.shadow}`, overflow: "hidden", borderRadius: "24px" }}>
+            <img src={heroImg} alt="Hero image showcasing woodwork" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1)" }} 
+              onMouseEnter={(e) => e.target.style.transform = "scale(1.05)"}
+              onMouseLeave={(e) => e.target.style.transform = "scale(1)"}
+            />
           </div>
           <div
             style={{
@@ -738,7 +759,7 @@ function Pieces() {
       year: "2025",
       category: "Seating",
       desc: "A reading chair with a curved crest rail steam-bent over three days.",
-      art: <ChairArt />,
+      img: img1,
       feature: true,
     },
     {
@@ -748,7 +769,7 @@ function Pieces() {
       year: "2024",
       category: "Tables",
       desc: "Dining piece for eight, milled from a single windfall oak in our county.",
-      art: <TableArt />,
+      img: img2,
     },
     {
       n: "03",
@@ -757,7 +778,7 @@ function Pieces() {
       year: "2025",
       category: "Casework",
       desc: "Wall-mounted shelving with through-tenons and a beeswax finish.",
-      art: <ShelfArt />,
+      img: img3,
     },
     {
       n: "04",
@@ -766,7 +787,7 @@ function Pieces() {
       year: "2024",
       category: "Tables",
       desc: "A writing desk with a single dovetailed drawer and tapered hairpin legs.",
-      art: <DeskArt />,
+      img: img4,
     },
     {
       n: "05",
@@ -775,7 +796,7 @@ function Pieces() {
       year: "2025",
       category: "Casework",
       desc: "Four-door cabinet with hand-fit panel doors and turned brass hardware.",
-      art: <CabinetArt />,
+      img: img5,
       feature: true,
     },
     {
@@ -785,7 +806,7 @@ function Pieces() {
       year: "2025",
       category: "Beds",
       desc: "King-size frame with a vertical slat headboard, joined entirely without screws.",
-      art: <BedArt />,
+      img: img6,
     },
     {
       n: "07",
@@ -794,7 +815,7 @@ function Pieces() {
       year: "2024",
       category: "Seating",
       desc: "A turned-leg stool with a hand-shaped saddle seat. Stacks. Doesn't wobble.",
-      art: <StoolArt />,
+      img: img7,
     },
     {
       n: "08",
@@ -803,7 +824,7 @@ function Pieces() {
       year: "2025",
       category: "Objects",
       desc: "Arched wall mirror with a steam-bent walnut frame and reclaimed mercury glass.",
-      art: <MirrorArt />,
+      img: img8,
       feature: true,
     },
     {
@@ -813,7 +834,7 @@ function Pieces() {
       year: "2024",
       category: "Seating",
       desc: "An entryway bench with a single live-edge slab and through-wedged cross legs.",
-      art: <BenchArt />,
+      img: img9,
     },
     {
       n: "10",
@@ -822,7 +843,7 @@ function Pieces() {
       year: "2025",
       category: "Tables",
       desc: "A turned-pedestal side table with a hand-cut tripod base and a single brass cap.",
-      art: <SideTableArt />,
+      img: img10,
     },
   ];
 
@@ -932,10 +953,12 @@ function PieceCard({ p, i }) {
           overflow: "hidden",
           background: PALETTE.paperDeep,
           marginBottom: 24,
+          borderRadius: "16px",
+          boxShadow: `0 12px 32px ${PALETTE.shadow}`,
         }}
       >
-        <div className="ww-piece-img" style={{ width: "100%", height: "100%" }}>
-          {p.art}
+        <div className="ww-piece-img" style={{ width: "100%", height: "100%", transition: "all 0.8s cubic-bezier(0.2, 0.7, 0.2, 1)" }}>
+          {p.img ? <img src={p.img} alt={p.name} style={{ width: "100%", height: "100%", objectFit: "cover" }} /> : p.art}
         </div>
         <div
           style={{
@@ -1106,7 +1129,7 @@ function About() {
         }}
         className="ww-hero-grid"
       >
-        <div ref={r1} className={`ww-fade-in ${in1 ? "in" : ""}`} style={{ position: "relative", aspectRatio: "4 / 5", overflow: "hidden" }}>
+        <div ref={r1} className={`ww-fade-in ${in1 ? "in" : ""}`} style={{ position: "relative", aspectRatio: "4 / 5", overflow: "hidden", borderRadius: "20px", boxShadow: `0 20px 48px ${PALETTE.shadow}` }}>
           <WorkshopArt />
           <div
             style={{
@@ -1806,6 +1829,47 @@ function Footer() {
   );
 }
 
+function InstagramFeed() {
+  const [r, inView] = useReveal();
+  const images = [post1, post2, post3, post4, post5];
+  
+  return (
+    <section id="instagram" style={{ padding: "140px 56px", background: PALETTE.paperDeep }}>
+      <div style={{ fontSize: 11, letterSpacing: "0.22em", textTransform: "uppercase", color: PALETTE.rust, marginBottom: 16 }}>
+        ¶ 04 — On the Bench
+      </div>
+      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-end", marginBottom: 56 }}>
+        <h2 className="ww-serif ww-section-title"
+          style={{
+            fontSize: "clamp(48px, 6vw, 96px)",
+            fontWeight: 300,
+            lineHeight: 0.95,
+            letterSpacing: "-0.03em",
+            margin: 0,
+            maxWidth: 800,
+          }}
+        >
+          Latest from the <em style={{ fontWeight: 400, color: PALETTE.walnut }}>workshop.</em>
+        </h2>
+        <a href="https://www.instagram.com/modish__crafts/" target="_blank" rel="noopener noreferrer" className="ww-link" style={{ fontSize: 13, letterSpacing: "0.14em", textTransform: "uppercase", whiteSpace: "nowrap", paddingBottom: 8 }}>
+          Follow us →
+        </a>
+      </div>
+
+      <div ref={r} className={`ww-fade-up ${inView ? "in" : ""}`} style={{ display: "flex", gap: 24, overflowX: "auto", paddingBottom: 24, scrollbarWidth: "none" }}>
+        {images.map((src, i) => (
+          <div key={i} style={{ flex: "0 0 auto", width: "clamp(260px, 25vw, 400px)", aspectRatio: "4/5", overflow: "hidden", position: "relative", background: PALETTE.paper, borderRadius: "12px", boxShadow: `0 8px 24px ${PALETTE.shadow}` }}>
+             <img src={src} alt="Recent woodwork" style={{ width: "100%", height: "100%", objectFit: "cover", transition: "transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1)" }}
+               onMouseEnter={(e) => e.currentTarget.style.transform = "scale(1.06)"}
+               onMouseLeave={(e) => e.currentTarget.style.transform = "scale(1)"}
+             />
+          </div>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 // ============================================================================
 // ROOT
 // ============================================================================
@@ -1820,6 +1884,7 @@ export default function WoodworkSite() {
       <Pieces />
       <Process />
       <About />
+      <InstagramFeed />
       <Testimonials />
       <Provenance />
       <Contact />
